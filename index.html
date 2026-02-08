@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Diario Scrapbook</title>
+    <!-- Fuentes de Google: Cinzel (Títulos), Monsieur La Doulaise (Manuscrita), Special Elite (Máquina de escribir) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Monsieur+La+Doulaise&family=Special+Elite&display=swap"
+        rel="stylesheet">
+
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Textura de Grano/Ruido Global -->
+    <div class="grain-overlay"></div>
+
+    <!-- Contenedor principal centrado -->
+    <div class="book-container">
+        <div id="book">
+
+            <!-- PORTADA FRONTAL (DURA) - REDISEÑADA -->
+            <div class="my-page hard cover-front">
+                <div class="cover-design">
+                    <h1>NUESTRA<br>HISTORIA</h1>
+                    <div class="ornament">❦</div>
+                    <p>Scrapbook Collection</p>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">Vol. I</p>
+                </div>
+            </div>
+
+            <!-- CONTRAPORTADA INTERIOR (DURA) -->
+            <div class="my-page hard cover-inner">
+                <div class="book-plate">
+                    <p class="ex-libris">De la biblioteca de:</p>
+                    <h3>Nosotros</h3>
+                    <p class="date">Since 2026</p>
+                </div>
+            </div>
+
+            <!-- PÁGINA 1: Introducción -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <h2 class="handwritten">Querida...</h2>
+                    <p class="typewriter">
+                        Este libro está hecho de trocitos de tiempo.
+                        Cada página es un recuerdo que no quiero olvidar.
+                    </p>
+                    <div class="tape-strip" style="top: -10px; left: 20%;"></div>
+                    <div class="sticker" style="bottom: 80px; right: 20px;">🌹</div>
+                    <div class="arrow-hint">Arrastra ➔</div>
+                </div>
+                <span class="page-num">1</span>
+            </div>
+
+            <!-- PÁGINA 2: Primera Foto -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <div class="washi-tape" style="top: 20px; right: -20px; transform: rotate(30deg);"></div>
+                    <div class="polaroid">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=60"
+                            alt="Recuerdo">
+                        <p class="caption">El comienzo de todo</p>
+                    </div>
+                </div>
+                <span class="page-num">2</span>
+            </div>
+
+            <!-- PÁGINA 3: Música -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <h3 class="scrap-title" style="transform: rotate(-3deg);">Soundtrack</h3>
+                    <div class="cd-pocket" onclick="playMusic()">
+                        <div class="disk">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <p>Yellow - Coldplay</p>
+                    </div>
+                    <div class="lyrics-card">
+                        "Look at the stars,<br>look how they shine for you..."
+                    </div>
+                </div>
+                <span class="page-num">3</span>
+            </div>
+
+            <!-- PÁGINA 4: Sobre Secreto -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <div class="tape-strip" style="bottom: 20px; right: 40%; width: 50px;"></div>
+                    <div class="envelope-glued" onclick="toggleEnvelope()">
+                        <div id="envelope-icon">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <span id="envelope-text">Para un día gris...</span>
+                        <div id="secret-message" class="hidden">
+                            "Recuerda que tu sonrisa ilumina mi mundo entero."
+                        </div>
+                    </div>
+                </div>
+                <span class="page-num">4</span>
+            </div>
+
+            <!-- PÁGINA 5: Carta Abierta (Texto) -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <div class="folded-paper">
+                        <p class="handwritten" style="font-size: 1.8rem; line-height: 1.5rem; margin: 0;">
+                            Querida mía:<br><br>
+                            Aunque no estemos en la misma habitación, te siento en cada canción.
+                            La distancia es solo una prueba de lo lejos que puede viajar el amor.
+                            <br><br>
+                            Esperando el día de verte...
+                        </p>
+                    </div>
+                    <div class="sticker" style="bottom: 20px; right: 20px;">💌</div>
+                </div>
+                <span class="page-num">5</span>
+            </div>
+
+            <!-- PÁGINA 6: Postal (Air Mail) -->
+            <div class="my-page paper">
+                <div class="page-content centered">
+                    <div class="air-mail-border" style="width: 85%; padding: 10px; transform: rotate(2deg);">
+                        <div class="postcard">
+                            <div
+                                style="width: 50%; font-family: 'Monsieur La Doulaise'; font-size: 1.5rem; color: #555;">
+                                "Te extraño <br> en cada rincón <br> de esta ciudad."
+                            </div>
+                            <div class="postcard-divider"></div>
+                            <div class="postcard-right">
+                                <div class="stamp-box">PLACE<br>STAMP<br>HERE</div>
+                                <div style="border-bottom: 1px solid #aaa; width: 100%; margin-top: 20px;"></div>
+                                <div style="border-bottom: 1px solid #aaa; width: 100%; margin-top: 20px;"></div>
+                                <div style="border-bottom: 1px solid #aaa; width: 100%; margin-top: 20px;"></div>
+                            </div>
+                            <div class="postmark" style="top: 10px; right: 40px;">VIA AIR MAIL<br>2026</div>
+                        </div>
+                    </div>
+                </div>
+                <span class="page-num">6</span>
+            </div>
+
+            <!-- PÁGINA 7: Mapa (Distancia) -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <h3 class="scrap-title">Nuestra Distancia</h3>
+                    <div
+                        style="position: relative; border: 4px solid #fff; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); transform: rotate(-1deg);">
+                        <img src="https://www.transparenttextures.com/patterns/shattered-island.png"
+                            style="width: 100%; height: 250px; object-fit: cover; opacity: 0.6; background: #e0f7fa;">
+                        <!-- Línea de conexión (SVG Overlay) -->
+                        <svg style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+                            <line x1="30%" y1="40%" x2="70%" y2="60%"
+                                style="stroke:#d32f2f;stroke-width:2;stroke-dasharray:5,5" />
+                        </svg>
+                        <div class="map-marker" style="position: absolute; top: 35%; left: 28%; font-size: 1.5rem;"
+                            title="Aquí">📍</div>
+                        <div class="map-marker" style="position: absolute; top: 55%; left: 68%; font-size: 1.5rem;"
+                            title="Allí">📍</div>
+                    </div>
+                    <p class="typewriter small" style="margin-top:20px; text-align: center;">
+                        "Dos puntos, un mismo sentimiento."
+                    </p>
+                </div>
+                <span class="page-num">7</span>
+            </div>
+
+            <!-- PÁGINA 8: Planes Futuros (Bucket List) -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <h3 class="handwritten" style="font-size: 2.5rem; text-align: center;">Cuando estemos juntos...</h3>
+                    <ul class="typewriter"
+                        style="list-style: none; padding: 20px; background: #fff; box-shadow: 1px 1px 3px rgba(0,0,0,0.2); transform: rotate(1deg);">
+                        <li style="margin-bottom: 10px;"><input type="checkbox"> Un abrazo de 5 minutos</li>
+                        <li style="margin-bottom: 10px;"><input type="checkbox"> Caminar sin rumbo</li>
+                        <li style="margin-bottom: 10px;"><input type="checkbox"> Cocinar nuestra cena</li>
+                        <li style="margin-bottom: 10px;"><input type="checkbox"> Ver una película (sin pantallas de por
+                            medio)</li>
+                    </ul>
+                    <div class="washi-tape" style="top: -10px; left: 40%"></div>
+                </div>
+                <span class="page-num">8</span>
+            </div>
+
+            <!-- PÁGINA 9: Telegrama Corto -->
+            <div class="my-page paper">
+                <div class="page-content centered">
+                    <div
+                        style="border: 2px dashed #333; padding: 20px; background: #fffbe6; font-family: 'Special Elite'; width: 80%;">
+                        <h4 style="border-bottom: 2px solid #333; margin-bottom: 10px;">TELEGRAM</h4>
+                        <p style="font-size: 1.1rem; line-height: 1.8;">
+                            PENSANDO EN TI. STOP.<br>
+                            CONTANDO LOS DIAS. STOP.<br>
+                            TE QUIERO. TERMINADO.
+                        </p>
+                    </div>
+                    <div class="sticker" style="bottom: 80px; left: 20px;">⏳</div>
+                </div>
+                <span class="page-num">9</span>
+            </div>
+
+            <!-- PÁGINA 10: Espacio para Notas (Diario) -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <h3 class="scrap-title" style="transform: rotate(2deg);">Notas de Espera</h3>
+                    <div class="folded-paper" style="transform: rotate(-2deg); min-height: 200px;">
+                        <p class="handwritten" style="font-size: 1.5rem; color: #777;">
+                            (Espacio para escribir cómo te sientes hoy...)
+                        </p>
+                    </div>
+                </div>
+                <span class="page-num">10</span>
+            </div>
+
+            <!-- PÁGINA 11: Lista de Deseos (Bucket List) -->
+            <div class="my-page paper">
+                <div class="page-content">
+                    <h3 class="scrap-title">Por Hacer...</h3>
+                    <ul class="typewriter" style="list-style: none; padding: 0;">
+                        <li><input type="checkbox" checked> Ver el amanecer</li>
+                        <li><input type="checkbox"> Aprender a cocinar</li>
+                        <li><input type="checkbox"> Viaje en carretera</li>
+                        <li><input type="checkbox"> Adoptar una mascota</li>
+                    </ul>
+                    <div class="washi-tape" style="bottom: 20px; left: 20px;"></div>
+                </div>
+                <span class="page-num">11</span>
+            </div>
+
+            <!-- PÁGINA 12: Final -->
+            <div class="my-page paper">
+                <div class="page-content centered">
+                    <h2 class="handwritten">Continuará...</h2>
+                    <div class="sticker" style="bottom: 100px;">❤️</div>
+                </div>
+                <span class="page-num">12</span>
+            </div>
+
+            <!-- CONTRAPORTADA INTERIOR FINAL (DURA) -->
+            <div class="my-page hard cover-inner-back">
+                <div class="end-quote">
+                    "Siempre tuyo."
+                </div>
+            </div>
+
+            <!-- PORTADA TRASERA (DURA) -->
+            <div class="my-page hard cover-back">
+                <div class="cover-design">
+                    <div class="ornament">❦</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Audio Oculto -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <!-- Librería PageFlip (Más moderna y estable que turn.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
